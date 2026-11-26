@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Factoriza y conquista! · 4.º ESO</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#dce2ed;--accent:#5946c7;--pale:#eeeaff;--good:#147a48;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:900px;margin:auto;padding:20px 14px 50px}.hero,.task,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted)}h1{font-size:clamp(25px,5vw,36px);margin:7px 0}h2{font-size:19px;margin:0}.muted{color:var(--muted)}.topline,.taskhead,.progressline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.progress{height:9px;background:var(--line);border-radius:10px;overflow:hidden;margin:8px 0}.bar{height:100%;width:0;background:var(--accent);transition:width .25s}
+.math{font-size:clamp(22px,4vw,29px);font-weight:800;margin:10px 0}
+.slots,.bank{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.slot{min-width:90px;min-height:50px;border:2px dashed #9aa4b2;border-radius:10px;background:#fafaff;padding:7px;cursor:pointer;font-weight:700}.slot.filled{border-style:solid;border-color:var(--accent);background:var(--pale)}.slot.over{outline:3px solid #a99cf4}
+.chip{border:1px solid #c9cfe0;border-radius:10px;background:#f1f3f9;padding:10px 14px;min-height:44px;font-weight:700;cursor:grab}.chip.selected{outline:3px solid var(--accent);background:var(--pale)}.chip:disabled{opacity:.35;cursor:not-allowed}
+button{font:inherit}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.primary,.secondary{border:0;border-radius:10px;padding:10px 16px;font-weight:750;cursor:pointer}.primary{background:var(--accent);color:white}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}
+.feedback{padding:11px;border-radius:10px;margin-top:12px;background:#f1f3f9}.feedback.good{color:var(--good);background:#e8f6ee}.feedback.bad{color:var(--bad);background:#fff0ee}
+.small{font-size:13px}.hidden{display:none!important}.finish{text-align:center}.finish .trophy{font-size:42px}
+@media(min-width:650px){main{padding-top:30px}.task{padding:21px}}
+</style></head>
+<body><main>
+<header class="hero">
+ <div class="topline"><span class="kicker">MATEMÁTICAS A · 4.º ESO</span><span>🏆 5 misiones</span></div>
+ <h1>Factoriza los siguientes polinomios</h1>
+ <p class="muted">Arrastra cada ficha hasta un hueco. En móvil o tablet, toca una ficha y después el hueco. Para retirar una ficha, vuelve a tocar su hueco. Los factores se pueden colocar en cualquier orden.</p>
+ <div class="progressline"><b>Progreso</b><b id="progressText">0 / 5 completados</b></div><div class="progress"><div class="bar" id="bar"></div></div>
+ <b>⭐ Puntuación: <span id="score">0</span> puntos</b>
+</header>
+<section class="panel"><h2>💡 Recuerda</h2><p class="small">• Factor común: busca el máximo divisor común y la menor potencia de la variable.</p><p class="small">• Segundo grado: resuelve la ecuación y utiliza sus raíces para construir los factores.</p><p class="small">• Ruffini: una raíz <i>a</i> genera el factor (x − a).</p></section>
+<div id="tasks">
+<section class="task" data-i="0"><div class="taskhead"><h2>MISIÓN 1 · Factor común</h2><span class="muted small">1 punto</span></div><p class="muted">Extrae el máximo factor común.</p><div class="math">6x³ − 9x² =</div><b>Tu factorización:</b><div class="slots"></div><p class="small muted"><b>BANCO DE FACTORES</b></p><div class="bank"></div><div class="actions"><button class="primary check">Comprobar</button><button class="secondary reset">Reiniciar</button><button class="secondary hint">Pista</button></div><div class="feedback hidden" aria-live="polite"></div><div class="hintbox feedback hidden" aria-live="polite"></div></section>
+<section class="task" data-i="1"><div class="taskhead"><h2>MISIÓN 2 · Ecuación de segundo grado</h2><span class="muted small">2 puntos</span></div><p class="muted">Resuelve la ecuación y factoriza. ¡Ojo, hay una raíz fraccionaria!</p><div class="math">2x² − x − 3 =</div><b>Tu factorización:</b><div class="slots"></div><p class="small muted"><b>BANCO DE FACTORES</b></p><div class="bank"></div><div class="actions"><button class="primary check">Comprobar</button><button class="secondary reset">Reiniciar</button><button class="secondary hint">Pista</button></div><div class="feedback hidden" aria-live="polite"></div><div class="hintbox feedback hidden" aria-live="polite"></div></section>
+<section class="task" data-i="2"><div class="taskhead"><h2>MISIÓN 3 · Regla de Ruffini</h2><span class="muted small">2 puntos</span></div><p class="muted">Busca las raíces enteras y aplica Ruffini hasta obtener los factores lineales.</p><div class="math">x³ − 2x² − 5x + 6 =</div><b>Tu factorización:</b><div class="slots"></div><p class="small muted"><b>BANCO DE FACTORES</b></p><div class="bank"></div><div class="actions"><button class="primary check">Comprobar</button><button class="secondary reset">Reiniciar</button><button class="secondary hint">Pista</button></div><div class="feedback hidden" aria-live="polite"></div><div class="hintbox feedback hidden" aria-live="polite"></div></section>
+<section class="task" data-i="3"><div class="taskhead"><h2>MISIÓN 4 · Factor común + segundo grado</h2><span class="muted small">2 puntos</span></div><p class="muted">Primero extrae factor común y después factoriza el polinomio de segundo grado.</p><div class="math">3x³ − 3x² − 18x =</div><b>Tu factorización:</b><div class="slots"></div><p class="small muted"><b>BANCO DE FACTORES</b></p><div class="bank"></div><div class="actions"><button class="primary check">Comprobar</button><button class="secondary reset">Reiniciar</button><button class="secondary hint">Pista</button></div><div class="feedback hidden" aria-live="polite"></div><div class="hintbox feedback hidden" aria-live="polite"></div></section>
+<section class="task" data-i="4"><div class="taskhead"><h2>MISIÓN 5 · Desafío final: grado 6</h2><span class="muted small">3 puntos</span></div><p><b>🔥 NIVEL EXPERTO</b></p><p class="muted">Extrae primero el máximo factor común. Después aplica Ruffini DOS VECES al polinomio restante. ¡No olvides ningún factor!</p><div class="math">2x⁶ − 2x⁵ − 12x⁴ =</div><b>Tu factorización:</b><div class="slots"></div><p class="small muted"><b>BANCO DE FACTORES</b></p><div class="bank"></div><div class="actions"><button class="primary check">Comprobar</button><button class="secondary reset">Reiniciar</button><button class="secondary hint">Pista</button></div><div class="feedback hidden" aria-live="polite"></div><div class="hintbox feedback hidden" aria-live="polite"></div></section>
+</div>
+<section class="panel finish hidden" id="finish"><div class="trophy">🏆</div><h2>¡Misión completada!</h2><p id="finalText"></p><button class="primary" id="again">Volver a jugar</button></section>
+
+<footer class="muted small">Actividad interactiva · Matemáticas A · 4.º ESO</footer>
+</main>
+<script>
+(()=>{
+const data=[
+{ans:['3','x²','(2x − 3)'],bank:['3','x²','(2x − 3)','(x + 3)','2x'],hint:'El máximo factor común es 3x².',steps:['Busca el máximo común divisor de 6 y 9.','Para la parte literal, toma la menor potencia común: x².','Extrae 3x² y divide cada término: 6x³ ÷ 3x² = 2x; −9x² ÷ 3x² = −3.']},
+{ans:['(2x − 3)','(x + 1)'],bank:['(2x − 3)','(x + 1)','(2x + 3)','(x − 1)','(x + 3)'],hint:'Las raíces son x = 3/2 y x = −1.',steps:['Iguala el polinomio a cero: 2x² − x − 3 = 0.','Calcula el discriminante: (−1)² − 4·2·(−3) = 25.','Aplica la fórmula: las raíces son x = 3/2 y x = −1.','Construye los factores. Para evitar fracciones, usa (2x − 3) y (x + 1).']},
+{ans:['(x − 1)','(x + 2)','(x − 3)'],bank:['(x − 1)','(x + 2)','(x − 3)','(x + 1)','(x − 2)'],hint:'Las raíces son 1, −2 y 3.',steps:['Prueba raíces enteras entre los divisores del término independiente: ±1, ±2, ±3 y ±6.','Comprueba que x = 1 es raíz: el resto de Ruffini es 0.','Al dividir por (x − 1), queda x² − x − 6.','Factoriza el trinomio restante o aplica Ruffini: sus raíces son −2 y 3.']},
+{ans:['3','x','(x − 3)','(x + 2)'],bank:['3','x','(x − 3)','(x + 2)','(x − 1)','(x + 6)'],hint:'Extrae 3x; queda x² − x − 6.',steps:['Busca el máximo factor común de 3x³, −3x² y −18x: es 3x.','Divide cada término entre 3x: queda x² − x − 6.','Busca dos números cuyo producto sea −6 y cuya suma sea −1.','Esos números son −3 y 2: los factores son (x − 3) y (x + 2).']},
+{ans:['2','x⁴','(x − 3)','(x + 2)'],bank:['2','x⁴','(x − 3)','(x + 2)','x²','(x − 1)','(x + 3)'],hint:'Extrae 2x⁴; queda x² − x − 6. Sus raíces son 3 y −2.',steps:['Extrae el máximo factor común: 2x⁴.','Divide el polinomio entre 2x⁴: queda x² − x − 6.','Primera Ruffini: prueba x = 3; el resto es 0 y aparece el factor (x − 3).','Segunda Ruffini: al dividir el cociente x + 2, la raíz es −2 y aparece (x + 2).','No olvides conservar el factor común 2x⁴ en el resultado final.']}
+];
+const states=data.map(()=>({slots:[],done:false,attempts:0,selected:null,hintIndex:0}));let score=0;
+const sections=[...document.querySelectorAll('.task')];
+function render(i){const d=data[i],s=states[i],el=sections[i],slots=el.querySelector('.slots'),bank=el.querySelector('.bank');slots.innerHTML='';bank.innerHTML='';
+d.ans.forEach((_,j)=>{const b=document.createElement('button');b.className='slot'+(s.slots[j]!==undefined?' filled':'');b.type='button';b.textContent=s.slots[j]!==undefined?d.bank[s.slots[j]]:'Hueco '+(j+1);b.setAttribute('aria-label','Hueco '+(j+1));b.onclick=()=>{if(s.done)return;if(s.slots[j]!==undefined){s.slots[j]=undefined;render(i)}else if(s.selected!==null)place(i,j,s.selected)};b.ondragover=e=>{if(!s.done){e.preventDefault();b.classList.add('over')}};b.ondragleave=()=>b.classList.remove('over');b.ondrop=e=>{e.preventDefault();b.classList.remove('over');const n=Number(e.dataTransfer.getData('text/plain'));if(Number.isInteger(n))place(i,j,n)};slots.append(b)});
+d.bank.forEach((v,j)=>{const b=document.createElement('button');b.type='button';b.className='chip'+(s.selected===j?' selected':'');b.textContent=v;b.disabled=s.done||s.slots.includes(j);b.draggable=!b.disabled;b.onclick=()=>{if(b.disabled)return;s.selected=s.selected===j?null:j;render(i)};b.ondragstart=e=>e.dataTransfer.setData('text/plain',String(j));bank.append(b)});
+el.querySelector('.check').disabled=s.done;el.querySelector('.check').textContent=s.done?'¡Correcto!':'Comprobar';
+}
+function place(i,j,n){const s=states[i];if(s.done||s.slots.includes(n))return;s.slots[j]=n;s.selected=null;render(i)}
+function update(){const n=states.filter(s=>s.done).length;document.getElementById('progressText').textContent=n+' / 5 completados';document.getElementById('bar').style.width=(n*20)+'%';document.getElementById('score').textContent=score;if(n===5){document.getElementById('finish').classList.remove('hidden');document.getElementById('finalText').textContent='Has conseguido '+score+' puntos. ¡Enhorabuena!';}}
+sections.forEach((el,i)=>{render(i);el.querySelector('.check').onclick=()=>{const s=states[i],d=data[i];s.attempts++;const feedback=el.querySelector('.feedback');feedback.classList.remove('hidden','good','bad');if(s.slots.length!==d.ans.length||d.ans.some((_,j)=>s.slots[j]===undefined)){feedback.classList.add('bad');feedback.textContent='Completa todos los huecos antes de comprobar.';return;}const picked=s.slots.map(n=>d.bank[n]);const ok=d.ans.every(x=>picked.includes(x))&&picked.every(x=>d.ans.includes(x));if(ok){s.done=true;const pts=Math.max(1,(i===0?1:i===4?3:2)-(s.attempts-1));score+=pts;feedback.classList.add('good');feedback.textContent='🎉 ¡Correcto! '+d.ans.join(' · ')+' · +'+pts+' puntos.';render(i);update()}else{feedback.classList.add('bad');feedback.textContent='Todavía no. '+d.hint+' Revisa los factores e inténtalo de nuevo.';}};el.querySelector('.reset').onclick=()=>{if(states[i].done)return;states[i].slots=[];states[i].selected=null;el.querySelector('.feedback').classList.add('hidden');render(i)};
+el.querySelector('.hint').onclick=()=>{
+ const s=states[i],steps=data[i].steps,box=el.querySelector('.hintbox');
+ if(s.done)return;
+ if(s.hintIndex<steps.length){
+   s.hintIndex++;
+   box.classList.remove('hidden');
+   box.textContent='💡 Pista '+s.hintIndex+'/'+steps.length+': '+steps[s.hintIndex-1];
+   el.querySelector('.hint').textContent=s.hintIndex<steps.length?'Siguiente pista':'Última pista';
+ }else{
+   box.classList.remove('hidden');
+   box.textContent='💡 Ya has visto todas las pistas de este ejercicio.';
+ }
+};});
+document.getElementById('again').onclick=()=>{score=0;states.forEach(s=>{s.slots=[];s.done=false;s.attempts=0;s.selected=null;s.hintIndex=0});document.querySelectorAll('.feedback,.hintbox').forEach(f=>f.classList.add('hidden'));document.querySelectorAll('.hint').forEach(b=>b.textContent='Pista');document.getElementById('finish').classList.add('hidden');sections.forEach((_,i)=>render(i));update()};
+})();
+</script></body></html>
